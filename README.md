@@ -52,19 +52,26 @@ Fact-Checker adds **groundedness ratings**:
 
 A claim can be "verified as reported" but still be "ungrounded" — the source itself may be weak.
 
-## Installation
+## Usage
 
-Copy the `adversarial-review/` folder to your OpenClaw skills directory:
+Use the prompts in `references/` with any LLM that can:
+- Parse JSON output
+- Search the web (for Fact-Checker)
+
+### For OpenClaw Users
+
+Copy the `adversarial-review/` folder to your skills directory:
 
 ```bash
 cp -r adversarial-review ~/.openclaw/skills/
 ```
 
-Or symlink for development:
+### For Claude, GPT, or Other Models
 
-```bash
-ln -s $(pwd)/adversarial-review ~/.openclaw/skills/adversarial-review
-```
+1. Copy the relevant prompt from `references/`
+2. Paste into your model of choice
+3. Provide content to review
+4. Parse the JSON response
 
 ## Files
 
@@ -81,9 +88,9 @@ adversarial-review/
 
 ## Model Selection
 
-**Default:** All roles use GLM-5 (`glm-5:cloud`) — fewer false positives, consistent output.
+**Default:** Any capable LLM (GPT-4, Claude, GLM-5, etc.) — use consistent model for all roles.
 
-**Override:** Use Kimi (`kimi-k2.5:cloud`) for Challenger when deeper exploration needed.
+**Tip:** Use a larger model for Challenger when deeper exploration needed.
 
 ## Origin
 
